@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arabic Alphabet Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      min-height: 100vh;
+      color: #1a1a2e;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      color: rgba(26,26,46,0.6);
+      font-size: 1.1rem;
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .tab {
+      padding: 12px 24px;
+      border: none;
+      background: rgba(255,255,255,0.7);
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    
+    .tab:hover {
+      background: rgba(255,255,255,0.9);
+    }
+    
+    .tab.active {
+      background: #1a1a2e;
+      color: white;
+    }
+    
+    /* Filter */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: 8px 16px;
+      border: 1px solid rgba(26,26,46,0.2);
+      background: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    
+    .filter-btn:hover {
+      border-color: #1a1a2e;
+    }
+    
+    .filter-btn.active {
+      background: #1a1a2e;
+      color: white;
+      border-color: #1a1a2e;
+    }
+    
+    /* Letter Grid */
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+    
+    .letter-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+      position: relative;
+    }
+    
+    .letter-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(26,26,46,0.15);
+      border-color: #1a1a2e;
+    }
+    
+    .letter-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 4rem;
+      color: #1a1a2e;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    
+    .letter-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+    
+    .letter-ipa {
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: rgba(26,26,46,0.5);
+    }
+    
+    .difficulty-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.7rem;
+    }
+    
+    .sound-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(26,26,46,0.1);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    
+    .sound-btn:hover {
+      background: rgba(26,26,46,0.2);
+    }
+    
+    /* Progress indicator on cards */
+    .learned-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #22c55e;
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    
+    .letter-card.learned {
+      border-color: #22c55e;
+      background: linear-gradient(135deg, #f0fdf4 0%, white 100%);
+    }
+    
+    /* Progress bar */
+    .progress-container {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(26,26,46,0.08);
+    }
+    
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .progress-title {
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+    
+    .progress-actions {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .progress-btn {
+      padding: 6px 12px;
+      border: 1px solid rgba(26,26,46,0.2);
+      background: white;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .progress-btn:hover {
+      background: rgba(26,26,46,0.05);
+      border-color: rgba(26,26,46,0.3);
+    }
+    
+    .reset-btn-small:hover {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+    
+    .progress-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .progress-count {
+      font-size: 0.9rem;
+      color: rgba(26,26,46,0.6);
+      white-space: nowrap;
+    }
+    
+    .progress-bar {
+      flex: 1;
+      height: 12px;
+      background: rgba(26,26,46,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+    
+    /* Words section */
+    .words-container {
+      background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+      border: 2px solid #fbbf24;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .words-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .words-title {
+      font-weight: 600;
+      color: #92400e;
+      font-size: 1.1rem;
+    }
+    
+    .words-toggle {
+      background: #fbbf24;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #92400e;
+      font-weight: 500;
+    }
+    
+    .words-toggle:hover {
+      background: #f59e0b;
+    }
+    
+    .words-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .word-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid rgba(146,64,14,0.2);
+      min-width: 120px;
+      text-align: center;
+    }
+    
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(146,64,14,0.15);
+    }
+    
+    .word-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.8rem;
+      color: #1a1a2e;
+      direction: rtl;
+    }
+    
+    .word-transliteration {
+      font-size: 0.85rem;
+      color: rgba(26,26,46,0.6);
+      margin-top: 4px;
+    }
+    
+    .word-meaning {
+      font-size: 0.8rem;
+      color: #92400e;
+      font-weight: 500;
+    }
+    
+    .words-next {
+      padding-top: 10px;
+      border-top: 1px dashed rgba(146,64,14,0.3);
+    }
+    
+    .words-next-title {
+      font-size: 0.85rem;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+    
+    .next-word-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: rgba(26,26,46,0.7);
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .next-word-hint .missing {
+      color: #dc2626;
+      font-weight: 600;
+    }
+    
+    /* Learn button in modal */
+    .learn-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #22c55e;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px auto;
+      transition: all 0.2s;
+    }
+    
+    .learn-btn:hover {
+      background: #16a34a;
+      transform: scale(1.05);
+    }
+    
+    .learn-btn.learned {
+      background: #dc2626;
+    }
+    
+    .learn-btn.learned:hover {
+      background: #b91c1c;
+    }
+    
+    .reset-btn {
+      background: none;
+      border: none;
+      color: rgba(26,26,46,0.4);
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    
+    .reset-btn:hover {
+      color: #dc2626;
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    
+    .modal {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: rgba(26,26,46,0.4);
+    }
+    
+    .modal-close:hover {
+      color: #1a1a2e;
+    }
+    
+    .modal-letter {
+      font-family: 'Amiri', serif;
+      font-size: 8rem;
+      text-align: center;
+      color: #1a1a2e;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    
+    .modal-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+    
+    .modal-ipa {
+      text-align: center;
+      font-family: monospace;
+      font-size: 1.2rem;
+      color: rgba(26,26,46,0.6);
+      background: rgba(26,26,46,0.05);
+      padding: 8px 20px;
+      border-radius: 20px;
+      display: inline-block;
+      margin: 0 auto 20px;
+    }
+    
+    .modal-section {
+      background: rgba(26,26,46,0.03);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .modal-section h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #1a1a2e;
+    }
+    
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    
+    .form-box {
+      background: white;
+      border-radius: 10px;
+      padding: 15px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .form-box:hover {
+      box-shadow: 0 4px 15px rgba(26,26,46,0.1);
+    }
+    
+    .form-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 2.5rem;
+      color: #1a1a2e;
+      margin-bottom: 5px;
+    }
+    
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+    
+    .form-desc {
+      font-size: 0.65rem;
+      color: rgba(26,26,46,0.5);
+    }
+    
+    /* Vowels section in modal */
+    .vowels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    
+    .vowel-box {
+      background: white;
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    
+    .vowel-box:hover {
+      box-shadow: 0 4px 15px rgba(26,26,46,0.1);
+    }
+    
+    .vowel-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 2.2rem;
+      color: #1a1a2e;
+      margin-bottom: 5px;
+    }
+    
+    .vowel-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    
+    .vowel-sound {
+      font-size: 0.65rem;
+      color: rgba(26,26,46,0.5);
+    }
+    
+    .vowel-sound-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(26,26,46,0.08);
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .vowel-sound-btn:hover {
+      background: rgba(26,26,46,0.15);
+    }
+    
+    .play-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1a1a2e;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 20px auto;
+      transition: all 0.2s;
+    }
+    
+    .play-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    /* Status bar */
+    #status {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a2e;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 2000;
+    }
+    
+    #status.show {
+      opacity: 1;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: rgba(26,26,46,0.5);
+      font-size: 0.85rem;
+    }
+    
+    .hidden { display: none; }
+    
+    /* Content cards */
+    .content-card {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(26,26,46,0.15);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+    
+    .section-title {
+      color: #16213e;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    
+    .section-desc {
+      font-size: 0.9rem;
+      color: rgba(26,26,46,0.6);
+      margin-bottom: 20px;
+    }
+    
+    /* Grids */
+    .vowel-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+      direction: rtl;
+    }
+    
+    .vowel-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      direction: rtl;
+    }
+    
+    .vowel-grid-auto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      direction: rtl;
+    }
+    
+    .desc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      direction: rtl;
+    }
+    
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .waqf-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      direction: rtl;
+    }
+    
+    .numeral-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 15px;
+      direction: ltr;
+    }
+    
+    /* Vowel cards */
+    .vowel-tab-card {
+      background: rgba(26,26,46,0.03);
+      border: 1px dashed rgba(26,26,46,0.12);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .vowel-tab-card:hover {
+      background: rgba(26,26,46,0.06);
+      border-color: rgba(26,26,46,0.25);
+    }
+    
+    .vowel-tab-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 3.5rem;
+      color: #16213e;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .vowel-tab-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1a1a2e;
+      margin-top: 5px;
+    }
+    
+    .vowel-tab-arabic-name {
+      font-size: 0.8rem;
+      color: #16213e;
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      margin-top: 5px;
+    }
+    
+    .vowel-tab-desc {
+      font-size: 0.75rem;
+      color: rgba(26,26,46,0.5);
+      margin-top: 3px;
+    }
+    
+    /* Desc boxes */
+    .desc-box {
+      background: rgba(26,26,46,0.02);
+      border-radius: 8px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      direction: ltr;
+    }
+    
+    .desc-box-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 2.5rem;
+      color: #16213e;
+      min-width: 50px;
+      text-align: center;
+    }
+    
+    .desc-box-text {
+      font-size: 0.85rem;
+      color: rgba(26,26,46,0.7);
+      line-height: 1.4;
+    }
+    
+    /* Info box */
+    .info-box {
+      background: rgba(26,26,46,0.03);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    
+    /* Waqf card */
+    .waqf-card {
+      background: rgba(26,26,46,0.03);
+      border: 1px dashed rgba(26,26,46,0.12);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 130px;
+    }
+    
+    .waqf-card:hover {
+      background: rgba(26,26,46,0.06);
+    }
+    
+    /* Numeral card */
+    .numeral-card {
+      background: rgba(26,26,46,0.03);
+      border: 1px dashed rgba(26,26,46,0.12);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .numeral-eastern {
+      font-family: 'Amiri', serif;
+      font-size: 3.5rem;
+      color: #16213e;
+      margin-bottom: 5px;
+    }
+    
+    .numeral-western {
+      font-size: 1.8rem;
+      color: rgba(26,26,46,0.35);
+      margin-bottom: 8px;
+    }
+    
+    .numeral-name {
+      font-size: 0.85rem;
+      color: rgba(26,26,46,0.5);
+    }
+    
+    @media (max-width: 600px) {
+      .vowel-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .vowel-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Arabic Alphabet</h1>
+      <p class="subtitle">Learn the 29 letters of the Arabic script</p>
+    </header>
+    
+    <nav class="tabs">
+      <button class="tab active" data-tab="letters">Letters</button>
+      <button class="tab" data-tab="vowels">Vowels</button>
+      <button class="tab" data-tab="numerals">Numerals</button>
+    </nav>
+    
+    <!-- Letters Tab -->
+    <section id="letters-section">
+      <!-- Progress Bar -->
+      <div class="progress-container" id="progress-container">
+        <div class="progress-header">
+          <span class="progress-title">Your Progress</span>
+          <div class="progress-actions">
+            <button class="progress-btn save-btn" onclick="exportProgress()" title="Export progress">
+              💾 Export
+            </button>
+            <button class="progress-btn import-btn" onclick="document.getElementById('import-file').click()" title="Import progress">
+              📂 Import
+            </button>
+            <button class="progress-btn reset-btn-small" onclick="resetProgress()" title="Reset progress">
+              🗑️ Reset
+            </button>
+            <input type="file" id="import-file" accept=".json" style="display:none" onchange="importProgress(event)">
+          </div>
+        </div>
+        <div class="progress-bar-row">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="progress-count" id="progress-count">0 / 29 letters</span>
+        </div>
+      </div>
+      
+      <!-- Unlocked Words -->
+      <div class="words-container" id="words-container" style="display: none;">
+        <div class="words-header">
+          <span class="words-title">🎉 Words You Can Read!</span>
+          <button class="words-toggle" id="words-toggle">Show All</button>
+        </div>
+        <div class="words-grid" id="words-grid"></div>
+        <div class="words-next" id="words-next"></div>
+      </div>
+      
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Letters (29)</button>
+        <button class="filter-btn" data-filter="easy">🟢 Easy</button>
+        <button class="filter-btn" data-filter="medium">🟡 Medium</button>
+        <button class="filter-btn" data-filter="hard">🔴 Challenging</button>
+      </div>
+      
+      <div class="letter-grid" id="letter-grid"></div>
+    </section>
+    
+    <!-- Vowels Tab -->
+    <section id="vowels-section" class="hidden">
+      <p style="text-align: center; color: rgba(26,26,46,0.6); margin-bottom: 30px; max-width: 600px; margin: 0 auto 30px;">
+        Arabic letters are consonants. Vowels appear as marks (حركات) above or below letters.
+      </p>
+
+      <!-- Short Vowels -->
+      <div class="content-card">
+        <h3 class="section-title">Short Vowels (حركات قصيرة)</h3>
+        <div class="vowel-grid-4" id="short-vowels-grid"></div>
+        <div class="desc-grid" id="short-vowels-desc"></div>
+      </div>
+
+      <!-- Hamza Carriers -->
+      <div class="content-card">
+        <h3 class="section-title">Hamza Carriers (حَمْزة)</h3>
+        <p class="section-desc">Hamza (ء) is a glottal stop that can appear alone or "sit" on different carrier letters depending on surrounding vowels.</p>
+        <div class="vowel-grid-auto" id="hamza-grid"></div>
+        <div class="info-box">
+          <strong>Quick Rule:</strong> Hamza sits on the letter matching the strongest nearby vowel. 
+          Strength order: kasra (ي) &gt; ḍamma (و) &gt; fatḥa (ا) &gt; sukūn (alone).
+        </div>
+      </div>
+
+      <!-- Tanween -->
+      <div class="content-card">
+        <h3 class="section-title">Tanween - Nunation (تَنْوِين)</h3>
+        <div class="vowel-grid-3" id="tanween-grid"></div>
+      </div>
+
+      <!-- Long Vowels -->
+      <div class="content-card">
+        <h3 class="section-title">Long Vowels (حُرُوف المَدّ)</h3>
+        <div class="vowel-grid-3" id="long-vowels-grid"></div>
+      </div>
+
+      <!-- Special Letter Forms -->
+      <div class="content-card">
+        <h3 class="section-title">Special Letter Forms (حُرُوف خَاصَّة)</h3>
+        <p class="section-desc">Letters with special behaviors or forms that learners often find confusing.</p>
+        <div class="vowel-grid-auto" id="special-forms-grid"></div>
+        <div class="examples-grid">
+          <div class="info-box">
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+              <span style="font-family: 'Amiri', serif; font-size: 2rem; color: #16213e;">مَدْرَسَة</span>
+              <span style="font-size: 0.9rem; color: rgba(26,26,46,0.6);">→ madrasa (school)</span>
+            </div>
+            <p style="font-size: 0.8rem; color: rgba(26,26,46,0.6); margin: 0;"><strong>Tāʾ Marbūṭa:</strong> Pronounced "a" at end of word, but "at" when followed by another word (iḍāfa construct).</p>
+          </div>
+          <div class="info-box">
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+              <span style="font-family: 'Amiri', serif; font-size: 2rem; color: #16213e;">عَلَى</span>
+              <span style="font-size: 0.9rem; color: rgba(26,26,46,0.6);">→ ʿalā (on/upon)</span>
+            </div>
+            <p style="font-size: 0.8rem; color: rgba(26,26,46,0.6); margin: 0;"><strong>Alif Maqṣūra:</strong> Looks like ي without dots. Always pronounced as long "ā", never "ī".</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shadda -->
+      <div class="content-card">
+        <h3 class="section-title">Shadda - Gemination (شَدَّة)</h3>
+        <div class="vowel-grid-4" id="shadda-grid"></div>
+        <p class="section-desc" style="margin-top: 15px;">Shadda (ّ) doubles the consonant — hold it twice as long.</p>
+      </div>
+
+      <!-- Quranic Marks -->
+      <div class="content-card">
+        <h3 class="section-title">Quranic Marks (علامات المصحف)</h3>
+        <p class="section-desc">Additional marks found in Quranic text for precise recitation (تجويد).</p>
+        
+        <h4 style="color: #16213e; margin: 20px 0 15px; font-weight: 500; font-size: 0.95rem;">Superscript Vowel Marks</h4>
+        <div class="vowel-grid-auto" id="quranic-vowels-grid"></div>
+        
+        <h4 style="color: #16213e; margin: 25px 0 15px; font-weight: 500; font-size: 0.95rem;">Recitation & Pronunciation Marks</h4>
+        <div class="vowel-grid-auto" id="quranic-recitation-grid"></div>
+        
+        <div class="info-box" style="margin-top: 20px;">
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span style="font-family: 'Amiri', serif; font-size: 1.8rem; color: #16213e;">ٱلْحَمْدُ لِلَّهِ</span>
+            <span style="font-size: 0.85rem; color: rgba(26,26,46,0.6);">al-ḥamdu lillāhi (Praise be to God)</span>
+          </div>
+          <p style="font-size: 0.8rem; color: rgba(26,26,46,0.6); margin: 0;"><strong>Wasla (ٱ):</strong> The small ص-shaped mark above alif indicates the hamza is silent when continuing from a previous word, but pronounced as a glottal stop when starting fresh.</p>
+        </div>
+      </div>
+
+      <!-- Waqf Marks -->
+      <div class="content-card">
+        <h3 class="section-title">Waqf — Stopping Marks (عَلَامَات الوَقْف)</h3>
+        <p class="section-desc">Indicate where and how to pause during Quran recitation.</p>
+        <div class="waqf-grid" id="waqf-grid"></div>
+      </div>
+    </section>
+    
+    <!-- Numerals Tab -->
+    <section id="numerals-section" class="hidden">
+      <p style="text-align: center; color: rgba(26,26,46,0.6); margin-bottom: 30px; max-width: 700px; margin: 0 auto 30px;">
+        Eastern Arabic numerals are used in Arabic-speaking countries in the Middle East. 
+        "Arabic numerals" (1, 2, 3) came to Europe via Arab mathematicians but originated in India.
+      </p>
+      
+      <div class="content-card">
+        <div class="numeral-grid" id="numerals-grid"></div>
+      </div>
+    </section>
+    
+    <footer>
+      <p>Audio from Mualim Al-Quran. Click any letter to hear its pronunciation.</p>
+    </footer>
+  </div>
+  
+  <div id="status"></div>
+  
+  <!-- Modal container -->
+  <div id="modal-container"></div>
+
+  <script>
+    // ============================================
+    // DATA
+    // ============================================
+    
+    // Word bank - words unlock when all required letters are learned
+    const wordBank = [
+      // 2-letter combinations
+      { arabic: 'أَب', transliteration: 'ab', meaning: 'father', letters: ['Alif', 'Ba'] },
+      { arabic: 'أُم', transliteration: 'um', meaning: 'mother', letters: ['Alif', 'Mim'] },
+      { arabic: 'مِن', transliteration: 'min', meaning: 'from', letters: ['Mim', 'Nun'] },
+      { arabic: 'لَا', transliteration: 'lā', meaning: 'no', letters: ['Lam', 'Alif'] },
+      { arabic: 'مَا', transliteration: 'mā', meaning: 'what', letters: ['Mim', 'Alif'] },
+      { arabic: 'فِي', transliteration: 'fī', meaning: 'in', letters: ['Fa', 'Ya'] },
+      
+      // 3-letter roots (common verbs)
+      { arabic: 'كَتَبَ', transliteration: 'kataba', meaning: 'he wrote', letters: ['Kaf', 'Ta', 'Ba'] },
+      { arabic: 'قَرَأَ', transliteration: 'qaraʾa', meaning: 'he read', letters: ['Qaf', 'Ra', 'Alif'] },
+      { arabic: 'ذَهَبَ', transliteration: 'dhahaba', meaning: 'he went', letters: ['Dhal', 'Ha', 'Ba'] },
+      { arabic: 'جَلَسَ', transliteration: 'jalasa', meaning: 'he sat', letters: ['Jim', 'Lam', 'Sin'] },
+      { arabic: 'فَتَحَ', transliteration: 'fataḥa', meaning: 'he opened', letters: ['Fa', 'Ta', 'Haa'] },
+      { arabic: 'سَمِعَ', transliteration: 'samiʿa', meaning: 'he heard', letters: ['Sin', 'Mim', 'Ayn'] },
+      { arabic: 'عَمِلَ', transliteration: 'ʿamila', meaning: 'he worked', letters: ['Ayn', 'Mim', 'Lam'] },
+      { arabic: 'أَكَلَ', transliteration: 'akala', meaning: 'he ate', letters: ['Alif', 'Kaf', 'Lam'] },
+      { arabic: 'شَرِبَ', transliteration: 'shariba', meaning: 'he drank', letters: ['Shin', 'Ra', 'Ba'] },
+      { arabic: 'نَظَرَ', transliteration: 'naẓara', meaning: 'he looked', letters: ['Nun', 'Dhaa', 'Ra'] },
+      { arabic: 'خَرَجَ', transliteration: 'kharaja', meaning: 'he exited', letters: ['Kha', 'Ra', 'Jim'] },
+      { arabic: 'دَخَلَ', transliteration: 'dakhala', meaning: 'he entered', letters: ['Dal', 'Kha', 'Lam'] },
+      { arabic: 'وَجَدَ', transliteration: 'wajada', meaning: 'he found', letters: ['Waw', 'Jim', 'Dal'] },
+      { arabic: 'عَرَفَ', transliteration: 'ʿarafa', meaning: 'he knew', letters: ['Ayn', 'Ra', 'Fa'] },
+      { arabic: 'طَبَخَ', transliteration: 'ṭabakha', meaning: 'he cooked', letters: ['Taa', 'Ba', 'Kha'] },
+      { arabic: 'غَسَلَ', transliteration: 'ghasala', meaning: 'he washed', letters: ['Ghayn', 'Sin', 'Lam'] },
+      { arabic: 'لَبِسَ', transliteration: 'labisa', meaning: 'he wore', letters: ['Lam', 'Ba', 'Sin'] },
+      { arabic: 'رَكِبَ', transliteration: 'rakiba', meaning: 'he rode', letters: ['Ra', 'Kaf', 'Ba'] },
+      { arabic: 'حَمَلَ', transliteration: 'ḥamala', meaning: 'he carried', letters: ['Haa', 'Mim', 'Lam'] },
+      { arabic: 'وَصَلَ', transliteration: 'waṣala', meaning: 'he arrived', letters: ['Waw', 'Sad', 'Lam'] },
+      { arabic: 'نَزَلَ', transliteration: 'nazala', meaning: 'he descended', letters: ['Nun', 'Zay', 'Lam'] },
+      { arabic: 'صَنَعَ', transliteration: 'ṣanaʿa', meaning: 'he made', letters: ['Sad', 'Nun', 'Ayn'] },
+      { arabic: 'ضَرَبَ', transliteration: 'ḍaraba', meaning: 'he hit', letters: ['Dad', 'Ra', 'Ba'] },
+      { arabic: 'بَدَأَ', transliteration: 'badaʾa', meaning: 'he began', letters: ['Ba', 'Dal', 'Alif'] },
+      
+      // Common nouns
+      { arabic: 'بَيْت', transliteration: 'bayt', meaning: 'house', letters: ['Ba', 'Ya', 'Ta'] },
+      { arabic: 'كِتَاب', transliteration: 'kitāb', meaning: 'book', letters: ['Kaf', 'Ta', 'Alif', 'Ba'] },
+      { arabic: 'قَلَم', transliteration: 'qalam', meaning: 'pen', letters: ['Qaf', 'Lam', 'Mim'] },
+      { arabic: 'بَاب', transliteration: 'bāb', meaning: 'door', letters: ['Ba', 'Alif', 'Ba'] },
+      { arabic: 'مَاء', transliteration: 'māʾ', meaning: 'water', letters: ['Mim', 'Alif', 'Hamza'] },
+      { arabic: 'سَمَاء', transliteration: 'samāʾ', meaning: 'sky', letters: ['Sin', 'Mim', 'Alif', 'Hamza'] },
+      { arabic: 'أَرْض', transliteration: 'arḍ', meaning: 'earth', letters: ['Alif', 'Ra', 'Dad'] },
+      { arabic: 'شَمْس', transliteration: 'shams', meaning: 'sun', letters: ['Shin', 'Mim', 'Sin'] },
+      { arabic: 'قَمَر', transliteration: 'qamar', meaning: 'moon', letters: ['Qaf', 'Mim', 'Ra'] },
+      { arabic: 'نَجْم', transliteration: 'najm', meaning: 'star', letters: ['Nun', 'Jim', 'Mim'] },
+      { arabic: 'وَرْد', transliteration: 'ward', meaning: 'rose', letters: ['Waw', 'Ra', 'Dal'] },
+      { arabic: 'طَيْر', transliteration: 'ṭayr', meaning: 'bird', letters: ['Taa', 'Ya', 'Ra'] },
+      { arabic: 'حُوت', transliteration: 'ḥūt', meaning: 'whale/fish', letters: ['Haa', 'Waw', 'Ta'] },
+      { arabic: 'كَلْب', transliteration: 'kalb', meaning: 'dog', letters: ['Kaf', 'Lam', 'Ba'] },
+      { arabic: 'قِط', transliteration: 'qiṭṭ', meaning: 'cat', letters: ['Qaf', 'Taa'] },
+      { arabic: 'فِيل', transliteration: 'fīl', meaning: 'elephant', letters: ['Fa', 'Ya', 'Lam'] },
+      { arabic: 'جَمَل', transliteration: 'jamal', meaning: 'camel', letters: ['Jim', 'Mim', 'Lam'] },
+      { arabic: 'خُبْز', transliteration: 'khubz', meaning: 'bread', letters: ['Kha', 'Ba', 'Zay'] },
+      { arabic: 'لَبَن', transliteration: 'laban', meaning: 'milk', letters: ['Lam', 'Ba', 'Nun'] },
+      { arabic: 'تُفَّاح', transliteration: 'tuffāḥ', meaning: 'apple', letters: ['Ta', 'Fa', 'Alif', 'Haa'] },
+      { arabic: 'مَوْز', transliteration: 'mawz', meaning: 'banana', letters: ['Mim', 'Waw', 'Zay'] },
+      { arabic: 'يَد', transliteration: 'yad', meaning: 'hand', letters: ['Ya', 'Dal'] },
+      { arabic: 'رَأْس', transliteration: 'raʾs', meaning: 'head', letters: ['Ra', 'Alif', 'Sin'] },
+      { arabic: 'عَيْن', transliteration: 'ʿayn', meaning: 'eye', letters: ['Ayn', 'Ya', 'Nun'] },
+      { arabic: 'أَنْف', transliteration: 'anf', meaning: 'nose', letters: ['Alif', 'Nun', 'Fa'] },
+      { arabic: 'فَم', transliteration: 'fam', meaning: 'mouth', letters: ['Fa', 'Mim'] },
+      { arabic: 'قَلْب', transliteration: 'qalb', meaning: 'heart', letters: ['Qaf', 'Lam', 'Ba'] },
+      { arabic: 'ظَهْر', transliteration: 'ẓahr', meaning: 'back', letters: ['Dhaa', 'Ha', 'Ra'] },
+      { arabic: 'ثَوْب', transliteration: 'thawb', meaning: 'garment', letters: ['Tha', 'Waw', 'Ba'] },
+    ];
+    
+    // ============================================
+    // PROGRESS TRACKING
+    // ============================================
+    
+    const STORAGE_KEY = 'arabic-alphabet-progress';
+    
+    function getProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    
+    function saveProgress(learnedLetters) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(learnedLetters));
+      } catch (e) {
+        console.error('Could not save progress');
+      }
+    }
+    
+    function isLetterLearned(letterName) {
+      return getProgress().includes(letterName);
+    }
+    
+    function toggleLetterLearned(letterName) {
+      const progress = getProgress();
+      const index = progress.indexOf(letterName);
+      if (index > -1) {
+        progress.splice(index, 1);
+      } else {
+        progress.push(letterName);
+      }
+      saveProgress(progress);
+      renderLetters();
+      renderProgressBar();
+      renderUnlockedWords();
+    }
+    
+    function resetProgress() {
+      if (confirm('Reset all progress? This cannot be undone.')) {
+        saveProgress([]);
+        renderLetters();
+        renderProgressBar();
+        renderUnlockedWords();
+        closeModal();
+        showStatus('Progress reset!');
+        setTimeout(() => showStatus(''), 2000);
+      }
+    }
+    
+    function exportProgress() {
+      const progress = getProgress();
+      const data = {
+        version: 1,
+        exportDate: new Date().toISOString(),
+        learnedLetters: progress,
+        stats: {
+          total: arabicLetters.length,
+          learned: progress.length,
+          wordsUnlocked: getUnlockedWords().length
+        }
+      };
+      
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `arabic-progress-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showStatus('Progress exported!');
+      setTimeout(() => showStatus(''), 2000);
+    }
+    
+    function importProgress(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.learnedLetters && Array.isArray(data.learnedLetters)) {
+            // Validate letters
+            const validLetters = data.learnedLetters.filter(name => 
+              arabicLetters.some(l => l.name === name)
+            );
+            saveProgress(validLetters);
+            renderLetters();
+            renderProgressBar();
+            renderUnlockedWords();
+            showStatus(`Imported ${validLetters.length} letters!`);
+            setTimeout(() => showStatus(''), 2000);
+          } else {
+            throw new Error('Invalid format');
+          }
+        } catch (err) {
+          showStatus('Error: Invalid file format');
+          setTimeout(() => showStatus(''), 3000);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = ''; // Reset input
+    }
+    
+    // ============================================
+    // UNLOCKED WORDS
+    // ============================================
+    
+    function getUnlockedWords() {
+      const learned = getProgress();
+      return wordBank.filter(word => 
+        word.letters.every(letter => learned.includes(letter))
+      );
+    }
+    
+    function getNextWords() {
+      // Words that need just 1 more letter
+      const learned = getProgress();
+      return wordBank
+        .filter(word => !word.letters.every(letter => learned.includes(letter)))
+        .map(word => {
+          const missing = word.letters.filter(l => !learned.includes(l));
+          return { ...word, missing };
+        })
+        .filter(word => word.missing.length === 1)
+        .slice(0, 5);
+    }
+    
+    const arabicLetters = [
+      { name: 'Alif', letter: 'ا', isolated: 'ا', initial: 'ا', medial: 'ـا', final: 'ـا', ipa: '/ʔ/, /aː/', description: 'Glottal stop or long "a" sound. Like the pause in "uh-oh".', audioNum: 1 },
+      { name: 'Ba', letter: 'ب', isolated: 'ب', initial: 'بـ', medial: 'ـبـ', final: 'ـب', ipa: '/b/', description: 'Like English "b" in "bat".', audioNum: 2 },
+      { name: 'Ta', letter: 'ت', isolated: 'ت', initial: 'تـ', medial: 'ـتـ', final: 'ـت', ipa: '/t/', description: 'Like English "t" in "top".', audioNum: 3 },
+      { name: 'Tha', letter: 'ث', isolated: 'ث', initial: 'ثـ', medial: 'ـثـ', final: 'ـث', ipa: '/θ/', description: 'Like "th" in "think" (voiceless).', audioNum: 4 },
+      { name: 'Jim', letter: 'ج', isolated: 'ج', initial: 'جـ', medial: 'ـجـ', final: 'ـج', ipa: '/dʒ/', description: 'Like "j" in "judge".', audioNum: 5 },
+      { name: 'Haa', letter: 'ح', isolated: 'ح', initial: 'حـ', medial: 'ـحـ', final: 'ـح', ipa: '/ħ/', description: 'Pharyngeal "h" from deep in throat. No English equivalent.', audioNum: 6 },
+      { name: 'Kha', letter: 'خ', isolated: 'خ', initial: 'خـ', medial: 'ـخـ', final: 'ـخ', ipa: '/x/', description: 'Like German "ch" in "Bach" or Scottish "loch".', audioNum: 7 },
+      { name: 'Dal', letter: 'د', isolated: 'د', initial: 'د', medial: 'ـد', final: 'ـد', ipa: '/d/', description: 'Like English "d" in "door".', audioNum: 8 },
+      { name: 'Dhal', letter: 'ذ', isolated: 'ذ', initial: 'ذ', medial: 'ـذ', final: 'ـذ', ipa: '/ð/', description: 'Like "th" in "this" (voiced).', audioNum: 9 },
+      { name: 'Ra', letter: 'ر', isolated: 'ر', initial: 'ر', medial: 'ـر', final: 'ـر', ipa: '/r/', description: 'Rolled/trilled "r" like Spanish "rr".', audioNum: 10 },
+      { name: 'Zay', letter: 'ز', isolated: 'ز', initial: 'ز', medial: 'ـز', final: 'ـز', ipa: '/z/', description: 'Like English "z" in "zebra".', audioNum: 11 },
+      { name: 'Sin', letter: 'س', isolated: 'س', initial: 'سـ', medial: 'ـسـ', final: 'ـس', ipa: '/s/', description: 'Like English "s" in "sun".', audioNum: 12 },
+      { name: 'Shin', letter: 'ش', isolated: 'ش', initial: 'شـ', medial: 'ـشـ', final: 'ـش', ipa: '/ʃ/', description: 'Like English "sh" in "ship".', audioNum: 13 },
+      { name: 'Sad', letter: 'ص', isolated: 'ص', initial: 'صـ', medial: 'ـصـ', final: 'ـص', ipa: '/sˤ/', description: 'Emphatic "s"—tongue pressed down, deeper than regular "s".', audioNum: 14 },
+      { name: 'Dad', letter: 'ض', isolated: 'ض', initial: 'ضـ', medial: 'ـضـ', final: 'ـض', ipa: '/dˤ/', description: 'Emphatic "d"—unique to Arabic!', audioNum: 15 },
+      { name: 'Taa', letter: 'ط', isolated: 'ط', initial: 'طـ', medial: 'ـطـ', final: 'ـط', ipa: '/tˤ/', description: 'Emphatic "t"—heavier, tongue pressed against palate.', audioNum: 16 },
+      { name: 'Dhaa', letter: 'ظ', isolated: 'ظ', initial: 'ظـ', medial: 'ـظـ', final: 'ـظ', ipa: '/ðˤ/', description: 'Emphatic "dh"—like "th" in "this" but deeper.', audioNum: 17 },
+      { name: 'Ayn', letter: 'ع', isolated: 'ع', initial: 'عـ', medial: 'ـعـ', final: 'ـع', ipa: '/ʕ/', description: 'Voiced pharyngeal—squeeze throat muscles while voicing.', audioNum: 18 },
+      { name: 'Ghayn', letter: 'غ', isolated: 'غ', initial: 'غـ', medial: 'ـغـ', final: 'ـغ', ipa: '/ɣ/', description: 'Like French "r" in "Paris"—gargling sound.', audioNum: 19 },
+      { name: 'Fa', letter: 'ف', isolated: 'ف', initial: 'فـ', medial: 'ـفـ', final: 'ـف', ipa: '/f/', description: 'Like English "f" in "fish".', audioNum: 20 },
+      { name: 'Qaf', letter: 'ق', isolated: 'ق', initial: 'قـ', medial: 'ـقـ', final: 'ـق', ipa: '/q/', description: 'Deep "k" from back of throat—tongue touches uvula.', audioNum: 21 },
+      { name: 'Kaf', letter: 'ك', isolated: 'ك', initial: 'كـ', medial: 'ـكـ', final: 'ـك', ipa: '/k/', description: 'Like English "k" in "kite".', audioNum: 22 },
+      { name: 'Lam', letter: 'ل', isolated: 'ل', initial: 'لـ', medial: 'ـلـ', final: 'ـل', ipa: '/l/', description: 'Like English "l" in "lamp".', audioNum: 23 },
+      { name: 'Mim', letter: 'م', isolated: 'م', initial: 'مـ', medial: 'ـمـ', final: 'ـم', ipa: '/m/', description: 'Like English "m" in "moon".', audioNum: 24 },
+      { name: 'Nun', letter: 'ن', isolated: 'ن', initial: 'نـ', medial: 'ـنـ', final: 'ـن', ipa: '/n/', description: 'Like English "n" in "noon".', audioNum: 25 },
+      { name: 'Ha', letter: 'ه', isolated: 'ه', initial: 'هـ', medial: 'ـهـ', final: 'ـه', ipa: '/h/', description: 'Soft, breathy "h"—like a soft exhale.', audioNum: 26 },
+      { name: 'Waw', letter: 'و', isolated: 'و', initial: 'و', medial: 'ـو', final: 'ـو', ipa: '/w/, /uː/', description: 'Like "w" in "wow" or long "oo" in "moon".', audioNum: 27 },
+      { name: 'Ya', letter: 'ي', isolated: 'ي', initial: 'يـ', medial: 'ـيـ', final: 'ـي', ipa: '/j/, /iː/', description: 'Like "y" in "yes" or long "ee" in "see".', audioNum: 29 },
+      { name: 'Hamza', letter: 'ء', isolated: 'ء', initial: 'أ', medial: 'ـئـ', final: 'ـئ', ipa: '/ʔ/', description: 'Glottal stop—the catch in "uh-oh".', audioNum: 28 },
+    ];
+    
+    const vowelMarks = [
+      { mark: 'َ', name: 'Fatḥa', arabic: 'فَتْحَة', sound: 'a', vowelIndex: 0 },
+      { mark: 'ِ', name: 'Kasra', arabic: 'كَسْرَة', sound: 'i', vowelIndex: 1 },
+      { mark: 'ُ', name: 'Ḍamma', arabic: 'ضَمَّة', sound: 'u', vowelIndex: 2 },
+    ];
+    
+    // Vowel audio mapping: [fatha, kasra, damma] for each letter
+    const vowelAudioMap = {
+      1:  [1, 2, 3],       // Alif
+      2:  [79, 80, 6],     // Ba (damma is exception)
+      3:  [52, 53, 54],    // Ta
+      4:  [70, 71, 72],    // Tha
+      5:  [25, 26, 27],    // Jim
+      6:  [10, 11, 12],    // Haa
+      7:  [16, 17, 18],    // Kha
+      8:  [49, 50, 51],    // Dal
+      9:  [67, 68, 69],    // Dhal
+      10: [43, 44, 45],    // Ra
+      11: [61, 62, 63],    // Zay
+      12: [58, 59, 60],    // Sin
+      13: [28, 29, 30],    // Shin
+      14: [55, 56, 57],    // Sad
+      15: [34, 35, 36],    // Dad
+      16: [46, 47, 48],    // Taa
+      17: [64, 65, 66],    // Dhaa
+      18: [7, 8, 9],       // Ayn
+      19: [13, 14, 15],    // Ghayn
+      20: [73, 74, 75],    // Fa
+      21: [19, 20, 21],    // Qaf
+      22: [22, 23, 24],    // Kaf
+      23: [37, 38, 39],    // Lam
+      24: [82, 83, 84],    // Mim
+      25: [40, 41, 42],    // Nun
+      26: [4, 5, 6],       // Ha
+      27: [76, 77, 78],    // Waw
+      28: [31, 32, 33],    // Ya
+      29: [1, 2, 3],       // Hamza (same as Alif)
+    };
+    
+    const difficultyGroups = {
+      easy: ['Ba', 'Ta', 'Dal', 'Zay', 'Sin', 'Shin', 'Fa', 'Kaf', 'Mim', 'Nun', 'Waw', 'Ya'],
+      medium: ['Alif', 'Tha', 'Jim', 'Kha', 'Dhal', 'Ra', 'Ghayn', 'Lam'],
+      hard: ['Haa', 'Ha', 'Sad', 'Dad', 'Taa', 'Dhaa', 'Ayn', 'Qaf', 'Hamza']
+    };
+    
+    // ============================================
+    // AUDIO
+    // ============================================
+    
+    function getAudioUrl(num) {
+      return `https://mualim-alquran.com/wp-includes/audio/s1/l1/001_silence_${num}.mp3`;
+    }
+    
+    function getVowelAudioUrl(num) {
+      return `https://mualim-alquran.com/wp-includes/audio/s1/l4/004_silence_${num}.mp3`;
+    }
+    
+    function playAudio(num) {
+      showStatus('Playing...');
+      const audio = new Audio(getAudioUrl(num));
+      audio.onended = () => showStatus('');
+      audio.onerror = () => showStatus('Audio error');
+      audio.play();
+    }
+    
+    function playLetterAudio(letter) {
+      playAudio(letter.audioNum);
+    }
+    
+    // Get letter index (1-29) from letter object
+    function getLetterIndex(letter) {
+      return arabicLetters.findIndex(l => l.name === letter.name) + 1;
+    }
+    
+    // Play letter + vowel combo using mualim audio
+    function playVowelCombo(letter, vowelIndex) {
+      const letterIdx = getLetterIndex(letter);
+      const audioNums = vowelAudioMap[letterIdx];
+      
+      if (audioNums && audioNums[vowelIndex] !== undefined) {
+        showStatus('Playing...');
+        const audio = new Audio(getVowelAudioUrl(audioNums[vowelIndex]));
+        audio.onended = () => showStatus('');
+        audio.onerror = () => showStatus('Audio error');
+        audio.play();
+      }
+    }
+    
+    // ============================================
+    // UI HELPERS
+    // ============================================
+    
+    function showStatus(msg) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.classList.toggle('show', msg !== '');
+    }
+    
+    function getDifficulty(name) {
+      if (difficultyGroups.easy.includes(name)) return { level: 'easy', emoji: '🟢' };
+      if (difficultyGroups.medium.includes(name)) return { level: 'medium', emoji: '🟡' };
+      if (difficultyGroups.hard.includes(name)) return { level: 'hard', emoji: '🔴' };
+      return { level: 'unknown', emoji: '' };
+    }
+    
+    // ============================================
+    // RENDER LETTERS
+    // ============================================
+    
+    let currentFilter = 'all';
+    
+    function renderLetters() {
+      const grid = document.getElementById('letter-grid');
+      grid.innerHTML = '';
+      
+      const filtered = currentFilter === 'all' 
+        ? arabicLetters 
+        : arabicLetters.filter(l => difficultyGroups[currentFilter]?.includes(l.name));
+      
+      filtered.forEach(letter => {
+        const diff = getDifficulty(letter.name);
+        const learned = isLetterLearned(letter.name);
+        const card = document.createElement('div');
+        card.className = `letter-card ${learned ? 'learned' : ''}`;
+        card.innerHTML = `
+          ${learned ? '<span class="learned-badge">✓</span>' : ''}
+          <span class="difficulty-dot">${diff.emoji}</span>
+          <button class="sound-btn" onclick="event.stopPropagation(); playLetterAudio(arabicLetters.find(l => l.name === '${letter.name}'))">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+          <div class="letter-arabic">${letter.isolated}</div>
+          <div class="letter-name">${letter.name}</div>
+          <div class="letter-ipa">${letter.ipa}</div>
+        `;
+        card.onclick = () => openLetterModal(letter);
+        grid.appendChild(card);
+      });
+    }
+    
+    // ============================================
+    // MODAL
+    // ============================================
+    
+    function openLetterModal(letter) {
+      const container = document.getElementById('modal-container');
+      const diff = getDifficulty(letter.name);
+      const learned = isLetterLearned(letter.name);
+      
+      container.innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            
+            <div class="modal-letter">${letter.isolated}</div>
+            <h2 class="modal-title">${letter.name}</h2>
+            <div style="text-align: center;">
+              <span class="modal-ipa">${letter.ipa}</span>
+            </div>
+            
+            <button class="play-btn" onclick="playLetterAudio(arabicLetters.find(l => l.name === '${letter.name}'))">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Play Sound
+            </button>
+            
+            <button class="learn-btn ${learned ? 'learned' : ''}" onclick="toggleLetterLearned('${letter.name}'); openLetterModal(arabicLetters.find(l => l.name === '${letter.name}'))">
+              ${learned ? '✓ Learned — Click to Unmark' : '📚 Mark as Learned'}
+            </button>
+            
+            <div class="modal-section">
+              <h3>How to Pronounce</h3>
+              <p style="line-height: 1.6; color: rgba(26,26,46,0.8);">${letter.description}</p>
+            </div>
+            
+            <div class="modal-section">
+              <h3>Letter Forms</h3>
+              <div class="forms-grid">
+                ${['isolated', 'initial', 'medial', 'final'].map(form => `
+                  <div class="form-box">
+                    <div class="form-arabic">${letter[form]}</div>
+                    <div class="form-label">${form.charAt(0).toUpperCase() + form.slice(1)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div class="modal-section">
+              <h3>With Vowels — Click to hear</h3>
+              <div class="vowels-grid">
+                ${vowelMarks.map((v, idx) => `
+                  <div class="vowel-box" onclick="playVowelCombo(arabicLetters.find(l => l.name === '${letter.name}'), ${v.vowelIndex})">
+                    <div class="vowel-arabic">${letter.isolated}${v.mark}</div>
+                    <div class="vowel-name">${v.name}</div>
+                    <div class="vowel-sound">"${v.sound}"</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            
+            <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    function closeModal() {
+      document.getElementById('modal-container').innerHTML = '';
+    }
+    
+    // ============================================
+    // EVENT LISTENERS
+    // ============================================
+    
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        const tabName = tab.dataset.tab;
+        document.getElementById('letters-section').classList.toggle('hidden', tabName !== 'letters');
+        document.getElementById('vowels-section').classList.toggle('hidden', tabName !== 'vowels');
+        document.getElementById('numerals-section').classList.toggle('hidden', tabName !== 'numerals');
+      };
+    });
+    
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderLetters();
+      };
+    });
+    
+    // Escape to close modal
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+    
+    // Init
+    renderLetters();
+    renderProgressBar();
+    renderUnlockedWords();
+    renderVowelsTab();
+    renderNumeralsTab();
+    
+    // ============================================
+    // PROGRESS BAR & WORDS RENDERING
+    // ============================================
+    
+    function renderProgressBar() {
+      const progress = getProgress();
+      const count = progress.length;
+      const total = arabicLetters.length;
+      const percent = Math.round((count / total) * 100);
+      
+      document.getElementById('progress-count').textContent = `${count} / ${total} letters`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+    }
+    
+    let showAllWords = false;
+    
+    function renderUnlockedWords() {
+      const unlocked = getUnlockedWords();
+      const next = getNextWords();
+      const container = document.getElementById('words-container');
+      const grid = document.getElementById('words-grid');
+      const nextDiv = document.getElementById('words-next');
+      const toggleBtn = document.getElementById('words-toggle');
+      
+      // Show container if any words unlocked or hints available
+      if (unlocked.length > 0 || next.length > 0) {
+        container.style.display = 'block';
+      } else {
+        container.style.display = 'none';
+        return;
+      }
+      
+      // Update toggle button
+      if (unlocked.length > 6) {
+        toggleBtn.style.display = 'inline-block';
+        toggleBtn.textContent = showAllWords ? 'Show Less' : `Show All (${unlocked.length})`;
+        toggleBtn.onclick = () => {
+          showAllWords = !showAllWords;
+          renderUnlockedWords();
+        };
+      } else {
+        toggleBtn.style.display = 'none';
+      }
+      
+      // Render unlocked words
+      const wordsToShow = showAllWords ? unlocked : unlocked.slice(0, 6);
+      grid.innerHTML = wordsToShow.map(word => `
+        <div class="word-card" onclick="openWordModal('${word.arabic}', '${word.transliteration}', '${word.meaning}')">
+          <div class="word-arabic">${word.arabic}</div>
+          <div class="word-transliteration">${word.transliteration}</div>
+          <div class="word-meaning">${word.meaning}</div>
+        </div>
+      `).join('');
+      
+      // Render "almost there" hints
+      if (next.length > 0 && unlocked.length < 20) {
+        nextDiv.innerHTML = `
+          <div class="words-next-title">📖 Learn one more letter to unlock:</div>
+          ${next.map(word => `
+            <span class="next-word-hint">
+              <span style="font-family: 'Amiri', serif; font-size: 1.1rem;">${word.arabic}</span>
+              (${word.meaning}) — need: <span class="missing">${word.missing.join(', ')}</span>
+            </span>
+          `).join('')}
+        `;
+      } else {
+        nextDiv.innerHTML = '';
+      }
+    }
+    
+    function openWordModal(arabic, transliteration, meaning) {
+      const container = document.getElementById('modal-container');
+      container.innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()" style="text-align: center;">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div style="font-family: 'Amiri', serif; font-size: 5rem; color: #1a1a2e; direction: rtl; margin-bottom: 20px;">${arabic}</div>
+            <div style="font-size: 1.5rem; color: rgba(26,26,46,0.6); margin-bottom: 10px;">${transliteration}</div>
+            <div style="font-size: 1.2rem; color: #92400e; font-weight: 600;">${meaning}</div>
+            <button class="play-btn" style="margin-top: 20px;" onclick="playWord('${arabic}')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Play Sound
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    
+    function playWord(text) {
+      showStatus('Playing...');
+      const audio = new Audio(
+        `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=${encodeURIComponent(text)}`
+      );
+      audio.onended = () => showStatus('');
+      audio.onerror = () => showStatus('Audio error');
+      audio.play();
+    }
+    
+    // ============================================
+    // VOWELS TAB RENDERING
+    // ============================================
+    
+    function renderVowelsTab() {
+      // Short vowels
+      const shortVowels = [
+        { name: 'Fatḥa', arabic: 'فَتْحَة', mark: 'ـَ', sound: 'a', desc: 'Short "a" as in "cat". Small diagonal stroke above.' },
+        { name: 'Kasra', arabic: 'كَسْرَة', mark: 'ـِ', sound: 'i', desc: 'Short "i" as in "bit". Small diagonal stroke below.' },
+        { name: 'Ḍamma', arabic: 'ضَمَّة', mark: 'ـُ', sound: 'u', desc: 'Short "u" as in "put". Small و shape above.' },
+        { name: 'Sukūn', arabic: 'سُكُون', mark: 'ـْ', sound: '∅', desc: 'No vowel—consonant only. Small circle above.' },
+      ];
+      
+      document.getElementById('short-vowels-grid').innerHTML = shortVowels.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-arabic-name">${v.arabic}</div>
+          <div class="vowel-tab-desc">Sound: "${v.sound}"</div>
+        </div>
+      `).join('');
+      
+      document.getElementById('short-vowels-desc').innerHTML = shortVowels.map(v => `
+        <div class="desc-box">
+          <div class="desc-box-arabic">${v.mark.replace('ـ', 'ب')}</div>
+          <div class="desc-box-text"><strong>${v.name}:</strong> ${v.desc}</div>
+        </div>
+      `).join('');
+      
+      // Hamza carriers
+      const hamzaCarriers = [
+        { mark: 'ء', name: 'Hamza Alone', arabic: 'هَمْزَة مُفْرَدَة', sound: 'ʔ', desc: 'Standalone' },
+        { mark: 'أ', name: 'Hamza on Alif', arabic: 'هَمْزَة عَلَى أَلِف', sound: 'ʔa', desc: 'With fatḥa/ḍamma' },
+        { mark: 'إ', name: 'Hamza under Alif', arabic: 'هَمْزَة تَحْتَ أَلِف', sound: 'ʔi', desc: 'With kasra' },
+        { mark: 'ؤ', name: 'Hamza on Waw', arabic: 'هَمْزَة عَلَى وَاو', sound: 'ʔu', desc: 'After ḍamma' },
+        { mark: 'ئ', name: 'Hamza on Ya', arabic: 'هَمْزَة عَلَى يَاء', sound: 'ʔi', desc: 'After kasra' },
+        { mark: 'آ', name: 'Alif Madda', arabic: 'أَلِف مَدَّة', sound: 'ʔā', desc: 'Hamza + long ā' },
+      ];
+      
+      document.getElementById('hamza-grid').innerHTML = hamzaCarriers.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-arabic-name">${v.arabic}</div>
+          <div class="vowel-tab-desc">${v.desc}</div>
+        </div>
+      `).join('');
+      
+      // Tanween
+      const tanween = [
+        { name: 'Tanwīn Fatḥ', arabic: 'تَنْوِين فَتْح', mark: 'ـًا', sound: '-an' },
+        { name: 'Tanwīn Kasr', arabic: 'تَنْوِين كَسْر', mark: 'ـٍ', sound: '-in' },
+        { name: 'Tanwīn Ḍamm', arabic: 'تَنْوِين ضَمّ', mark: 'ـٌ', sound: '-un' },
+      ];
+      
+      document.getElementById('tanween-grid').innerHTML = tanween.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-arabic-name">${v.arabic}</div>
+          <div class="vowel-tab-desc">Sound: "${v.sound}"</div>
+        </div>
+      `).join('');
+      
+      // Long vowels
+      const longVowels = [
+        { name: 'Alif Madd', arabic: 'أَلِف مَدّ', mark: 'بَا', combo: 'فَتْحَة + ا', sound: 'ā' },
+        { name: 'Wāw Madd', arabic: 'وَاو مَدّ', mark: 'بُو', combo: 'ضَمَّة + و', sound: 'ū' },
+        { name: 'Yā Madd', arabic: 'يَاء مَدّ', mark: 'بِي', combo: 'كَسْرَة + ي', sound: 'ī' },
+      ];
+      
+      document.getElementById('long-vowels-grid').innerHTML = longVowels.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-arabic-name">${v.combo}</div>
+          <div class="vowel-tab-desc">Sound: "${v.sound}"</div>
+        </div>
+      `).join('');
+      
+      // Special forms
+      const specialForms = [
+        { mark: 'ة', name: 'Tāʾ Marbūṭa', arabic: 'تَاء مَرْبُوطَة', sound: 'a/at', desc: 'Feminine ending' },
+        { mark: 'ى', name: 'Alif Maqṣūra', arabic: 'أَلِف مَقْصُورَة', sound: 'ā', desc: 'Final ā (looks like yā)' },
+        { mark: 'لا', name: 'Lām-Alif', arabic: 'لَام أَلِف', sound: 'lā', desc: 'Mandatory ligature' },
+        { mark: 'لإ', name: 'Lām-Alif Hamza Below', arabic: 'لَام أَلِف هَمْزَة', sound: 'liʾ', desc: 'With hamza below' },
+        { mark: 'لأ', name: 'Lām-Alif Hamza Above', arabic: 'لَام أَلِف هَمْزَة', sound: 'laʾ', desc: 'With hamza above' },
+        { mark: 'لآ', name: 'Lām-Alif Madda', arabic: 'لَام أَلِف مَدَّة', sound: 'lāʾ', desc: 'With madda' },
+      ];
+      
+      document.getElementById('special-forms-grid').innerHTML = specialForms.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-arabic-name">${v.arabic}</div>
+          <div class="vowel-tab-desc">${v.desc}</div>
+        </div>
+      `).join('');
+      
+      // Shadda
+      const shadda = [
+        { mark: 'ـَّ', name: 'Shadda + Fatḥa', arabic: 'شَدَّة مَعَ فَتْحَة', sound: 'Doubled + a' },
+        { mark: 'ـِّ', name: 'Shadda + Kasra', arabic: 'شَدَّة مَعَ كَسْرَة', sound: 'Doubled + i' },
+        { mark: 'ـُّ', name: 'Shadda + Ḍamma', arabic: 'شَدَّة مَعَ ضَمَّة', sound: 'Doubled + u' },
+        { mark: 'ـّْ', name: 'Shadda + Sukūn', arabic: 'شَدَّة مَعَ سُكُون', sound: 'Doubled, no vowel' },
+      ];
+      
+      document.getElementById('shadda-grid').innerHTML = shadda.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic" style="font-size: 3rem;">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-desc">${v.sound}</div>
+        </div>
+      `).join('');
+      
+      // Quranic vowel marks
+      const quranicVowels = [
+        { mark: 'هـٰ', name: 'Alif Khanjariyya', arabic: 'أَلِف خَنْجَرِيَّة', sound: 'ā', desc: 'Superscript alif' },
+        { mark: 'بـٖ', name: 'Subscript Alif', arabic: 'أَلِف صَغِيرَة تَحْتِيَّة', sound: 'ā', desc: 'Below the line' },
+        { mark: 'هـۥ', name: 'Small Wāw', arabic: 'وَاو صَغِيرَة', sound: 'ū', desc: 'Superscript waw' },
+        { mark: 'هـۦ', name: 'Small Yā', arabic: 'يَاء صَغِيرَة', sound: 'ī', desc: 'Superscript ya' },
+        { mark: 'آ', name: 'Maddah', arabic: 'مَدَّة', sound: 'āā', desc: 'Extended vowel' },
+        { mark: 'بـٗ', name: 'Inverted Damma', arabic: 'ضَمَّة مَقْلُوبَة', sound: 'u', desc: 'Some Quran prints' },
+      ];
+      
+      document.getElementById('quranic-vowels-grid').innerHTML = quranicVowels.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic" style="font-size: 3rem;">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-desc">${v.desc}</div>
+        </div>
+      `).join('');
+      
+      // Quranic recitation marks
+      const quranicRecitation = [
+        { mark: 'ٱ', name: 'Wasla', arabic: 'هَمْزَة الوَصْل', sound: 'silent', desc: 'Connecting hamza' },
+        { mark: 'قۡ', name: 'Small Sukūn', arabic: 'سُكُون صَغِير', sound: '∅', desc: 'High sukun' },
+        { mark: 'نۢ', name: 'Small Mīm', arabic: 'مِيم صَغِيرَة', sound: 'm', desc: 'Iqlāb marker' },
+        { mark: 'رّٰ', name: 'Shadda + Alif', arabic: 'شَدَّة وَأَلِف', sound: 'rrā', desc: 'Doubled + long' },
+        { mark: '۩', name: 'Sajda', arabic: 'عَلَامَة السَّجْدَة', sound: '—', desc: 'Prostration mark' },
+        { mark: 'صۭ', name: 'Small High Sīn', arabic: 'سِين صَغِيرَة', sound: 's', desc: 'Variant reading' },
+      ];
+      
+      document.getElementById('quranic-recitation-grid').innerHTML = quranicRecitation.map(v => `
+        <div class="vowel-tab-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div class="vowel-tab-arabic" style="font-size: 3rem;">${v.mark}</div>
+          <div class="vowel-tab-name">${v.name}</div>
+          <div class="vowel-tab-desc">${v.desc}</div>
+        </div>
+      `).join('');
+      
+      // Waqf marks
+      const waqfMarks = [
+        { mark: 'مـ', name: 'Waqf Lāzim', arabic: 'وقف لازم', sound: 'Obligatory stop' },
+        { mark: 'ط', name: 'Waqf Muṭlaq', arabic: 'وقف مطلق', sound: 'Absolute stop' },
+        { mark: 'ج', name: 'Waqf Jāʾiz', arabic: 'وقف جائز', sound: 'Permissible stop' },
+        { mark: 'ز', name: 'Waqf Mujawwaz', arabic: 'وقف مجوز', sound: 'Continue preferred' },
+        { mark: 'صلى', name: 'Al-Waṣl Awlā', arabic: 'الوصل أولى', sound: 'Continue is better' },
+        { mark: 'قلى', name: 'Al-Waqf Awlā', arabic: 'الوقف أولى', sound: 'Stop is better' },
+        { mark: 'لا', name: 'Lā Taqif', arabic: 'لا تقف', sound: 'Do not stop' },
+        { mark: '∴', name: 'Muʿānaqah', arabic: 'معانقة', sound: 'Stop at one of two' },
+        { mark: 'سكتة', name: 'Saktah', arabic: 'سكتة', sound: 'Brief pause, no breath' },
+      ];
+      
+      document.getElementById('waqf-grid').innerHTML = waqfMarks.map(v => `
+        <div class="waqf-card" onclick="openVowelTabModal('${v.mark}', '${v.name}', '${v.arabic}', '${v.sound}')">
+          <div style="font-family: 'Amiri', serif; font-size: 1.8rem; color: #16213e; margin-bottom: 8px;">${v.mark}</div>
+          <div style="font-weight: 600; font-size: 0.8rem; color: #1a1a2e;">${v.name}</div>
+          <div style="font-size: 0.85rem; color: rgba(26,26,46,0.6); margin-top: 4px; font-family: 'Amiri', serif;">${v.arabic}</div>
+        </div>
+      `).join('');
+    }
+    
+    function openVowelTabModal(mark, name, arabic, sound) {
+      const container = document.getElementById('modal-container');
+      container.innerHTML = `
+        <div class="modal-overlay" onclick="closeModal()">
+          <div class="modal" onclick="event.stopPropagation()" style="text-align: center;">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div style="font-family: 'Amiri', serif; font-size: 6rem; color: #1a1a2e; direction: rtl; min-height: 120px; display: flex; align-items: center; justify-content: center;">${mark}</div>
+            <h2 class="modal-title" style="font-size: 1.5rem;">${name}</h2>
+            <div style="font-family: 'Amiri', serif; font-size: 1.2rem; color: rgba(26,26,46,0.7); direction: rtl; margin-bottom: 15px;">${arabic}</div>
+            <div style="font-size: 1rem; color: rgba(26,26,46,0.5);">Sound: "${sound}"</div>
+          </div>
+        </div>
+      `;
+    }
+    
+    // ============================================
+    // NUMERALS TAB RENDERING
+    // ============================================
+    
+    function renderNumeralsTab() {
+      const numerals = [
+        { western: '0', eastern: '٠', name: 'ṣifr' },
+        { western: '1', eastern: '١', name: 'wāḥid' },
+        { western: '2', eastern: '٢', name: 'ithnān' },
+        { western: '3', eastern: '٣', name: 'thalātha' },
+        { western: '4', eastern: '٤', name: 'arbaʿa' },
+        { western: '5', eastern: '٥', name: 'khamsa' },
+        { western: '6', eastern: '٦', name: 'sitta' },
+        { western: '7', eastern: '٧', name: 'sabʿa' },
+        { western: '8', eastern: '٨', name: 'thamāniya' },
+        { western: '9', eastern: '٩', name: 'tisʿa' },
+      ];
+      
+      document.getElementById('numerals-grid').innerHTML = numerals.map(n => `
+        <div class="numeral-card">
+          <div class="numeral-eastern">${n.eastern}</div>
+          <div class="numeral-western">${n.western}</div>
+          <div class="numeral-name">${n.name}</div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
